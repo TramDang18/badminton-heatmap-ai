@@ -1,0 +1,12 @@
+ten_video.webm.webm
+*.webm
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
