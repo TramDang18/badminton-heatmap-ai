@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 from make_heatmap import W, L, MARGIN, CONF_MIN, MAP_W, MAP_H, to_px, pixel_to_court, draw_court, overlay_heatmap
 
-VIDEO_PATH = 'video_10m.mp4'
+VIDEO_PATH = 'ten_video.webm.webm'
 CSV_PATH = 'outputs/positions.csv'
 OUT_VIDEO = 'outputs/demo_side_by_side.mp4'
 MAX_SEC = 180   # lấy 3 phút đầu (ở 5fps mẫu xuất 20fps ~4x tốc độ → clip dài ~45 giây)
