@@ -7,7 +7,8 @@ import numpy as np
 W, L = 5.18, 13.40
 SCALE = 60
 PAD = 1.0
-MARGIN = 0.8        # giữ điểm lệch ngoài biên tối đa 0.8m (loại trọng tài, khán giả)
+MARGIN_X = 0.4   # lọc nhiễu ngang (sát hành lang đôi 0.46 m)
+MARGIN_Y = 0.6   # giữ bước lùi đỡ cầu sau vạch cuối sân
 CONF_MIN = 0.35
 
 MAP_W = int((W + 2 * PAD) * SCALE)
@@ -69,10 +70,10 @@ def main():
 
     with open('outputs/positions.csv', 'r', newline='') as f:
         for row in csv.DictReader(f):
-            if float(row['conf']) < CONF_MIN:
+            if float(row.get('conf') or 1.0) < CONF_MIN:
                 continue
             X, Y = pixel_to_court(float(row['x_foot']), float(row['y_foot']), H)
-            if not (-MARGIN <= X <= W + MARGIN and -MARGIN <= Y <= L + MARGIN):
+            if not (-MARGIN_X <= X <= W + MARGIN_X and -MARGIN_Y <= Y <= L + MARGIN_Y):
                 cnt_drop += 1
                 continue
 
@@ -96,3 +97,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    
