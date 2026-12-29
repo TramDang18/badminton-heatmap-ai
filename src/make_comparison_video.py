@@ -9,7 +9,7 @@ VIDEO_PATH = 'ten_video.webm.webm'
 CSV_PATH = 'outputs/positions_clean.csv'
 OUT_VIDEO = 'outputs/demo_side_by_side.mp4'
 MAX_SEC = 180   # lấy 3 phút đầu (ở 5fps mẫu xuất 20fps ~4x tốc độ -> clip dài ~40-45 giây)
-OUT_FPS = 20
+OUT_FPS = 8
 
 assert os.path.exists(CSV_PATH), f'Chưa có {CSV_PATH} — hãy chạy python src\\make_heatmap.py trước!'
 H = np.load('outputs/homography.npy')
