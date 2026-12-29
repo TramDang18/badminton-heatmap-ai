@@ -47,6 +47,21 @@ while frame_idx <= max_frame:
         curr_pts = []
         for row in dets[frame_idx]:
             xf, yf = float(row['x_foot']), float(row['y_foot'])
+            if yf >= 850.0:
+                y2_raw = row.get('y2', '')
+                try:
+                    y2 = float(y2_raw) if y2_raw not in ('', None) else None
+                except ValueError:
+                    y2 = None
+
+                if y2 is not None and y2 > yf:
+                    # Chỉ kéo nhẹ về sát đáy khung, giới hạn tối đa 30 px để không văng xa chân
+                    delta = min(max(y2 - yf - 4.0, 0.0), 30.0)
+                    yf += delta
+                else:
+                    # Fallback nhẹ khi thiếu y2
+                    yf += 18.0
+
             X, Y = pixel_to_court(xf, yf, H)
             if -MARGIN_X <= X <= W + MARGIN_X and -MARGIN_Y <= Y <= L + MARGIN_Y:
                 cv2.circle(frame, (int(round(xf)), int(round(yf))), 12, (0, 0, 255), -1)
